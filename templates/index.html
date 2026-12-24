@@ -1,16 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ready-Set Solutions</title>
-  <link rel="stylesheet" href="/static/style.css">
-</head>
-<body>
-  <main>
-    <h1>Ready-Set Solutions</h1>
-    <p>Smart Home Installations • Fast • Secure • Veteran-Owned</p>
-    <a href="/contact" class="button">Request Service</a>
-  </main>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10191b">
+<meta name="description" content="Ready-Set Solutions: practical mechanical installation and adjustments for gates, doors, mechanical assemblies and fountain components.">
+<title>Ready-Set Solutions | Mechanical Installation & Service</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+<script src="{{ url_for('static',filename='site.js') }}" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap nav"><a class="logo" href="/"><span class="monogram">R<span>·</span>S</span><span><strong>READY-SET</strong><small>SOLUTIONS</small></span></a><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#pricing">Pricing</a><a class="nav-action" href="#request">Request a quote ↗</a></nav></div></header>
+<main id="main">
+<section class="hero wrap"><div class="hero-copy">
+<p class="eyebrow"><span class="dot"></span> MECHANICAL INSTALLATION & SERVICE</p>
+<h1>Small fixes.<br><em>Precise results.</em></h1>
+<p class="lead">Gates, doors, mechanical assemblies and water features. Focused work, clear pricing and a simple owner-reviewed process.</p>
+<div class="actions"><a class="button primary" href="#request">Request an estimate ↗</a><a class="button secondary" href="#services">Explore services</a></div>
+<div class="checks"><span>Owner-operated</span><span>Small projects</span><span>Upfront estimates</span></div>
+</div><div class="tech-visual" aria-hidden="true"><div class="ring"></div><div class="frame-a"></div><div class="frame-b"></div><div class="visual-footer"><span>FIELD SERVICES / 01</span><b>Designed to work.</b></div></div></section>
+<section class="section wrap" id="services"><div class="intro"><p class="eyebrow">01 / THE SERVICES</p><h2>Specialized, not complicated.</h2><p>Compact mechanical projects, no heavy hauling or construction. Tell us the issue and we’ll review what’s feasible.</p></div>
+<div class="cards">{% for s in services %}<article class="card"><div class="card-icon" aria-hidden="true">{% if s.slug=='gate' %}▥{% elif s.slug=='door' %}▣{% elif s.slug=='assembly' %}⚙{% else %}≈{% endif %}</div><h3>{{s.name}}</h3><p>{{s.details}}</p><div class="card-footer"><span>Labor estimate<strong>{{s.price}}</strong></span><a href="#request" data-service="{{s.slug}}" aria-label="Request {{s.name}}">Request ↗</a></div></article>{% endfor %}</div>
+<p class="fine">Only eligible minor, non-permit mechanical projects considered. No structural repairs, garage door springs, powered gate wiring, hardwired electrical or permanent plumbing work.</p></section>
+<section class="section contrast" id="pricing"><div class="wrap price-layout"><div><p class="eyebrow">02 / CLEAR PRICING</p><h2>Know the range.<br>Before the work.</h2><p>Preliminary labor-only estimates, not binding quotes. Your specific job and any necessary materials are reviewed first.</p><a class="dark-link" href="#request">Request a written estimate ↗</a></div><div class="price-box"><div class="price-header"><b>Service price guide</b><span>LABOR ONLY</span></div>{% for s in services %}<div class="price-row"><span>{{s.name}}</span><strong>{{s.price}}</strong></div>{% endfor %}<p class="price-note">Parts extra with your approval · No automatic charges</p></div></div></section>
+<section class="section wrap" id="process"><div class="intro"><p class="eyebrow">03 / THE PROCESS</p><h2>Three steps. No surprises.</h2></div><div class="steps"><div><span>01</span><h3>Explain the issue</h3><p>Tell us about the device or hardware and where it is.</p></div><div><span>02</span><h3>Receive a reviewed quote</h3><p>We check scope, local eligibility and availability before accepting.</p></div><div><span>03</span><h3>Approve & schedule</h3><p>Appointment and payment details follow approval. No instant booking.</p></div></div></section>
+<section class="section request-bg" id="request"><div class="wrap request-layout"><div><p class="eyebrow">04 / REQUEST SERVICE</p><h2>What needs fixing?</h2><p>Describe the project. No payment is collected with this form, and a request is not a confirmed appointment.</p><div class="contacts"><a href="tel:+14808407177">(480) 840-7177</a><a href="mailto:charleys.llc@gmail.com">charleys.llc@gmail.com</a></div><p class="fine">Service region: {{area}}. Project eligibility reviewed case by case.</p></div>
+<form action="{{url_for('request_service')}}" method="post">
+<input type="hidden" name="csrf_token" value="{{session.get('csrf_token','')}}">
+<div class="trap" aria-hidden="true"><label>Company website<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+{% if error %}<p class="error" role="alert">{{error}}</p>{% endif %}
+<label for="service">Service category</label><select id="service" name="service" required><option value="">Choose one</option>{% for s in services %}<option value="{{s.slug}}">{{s.name}}</option>{% endfor %}</select>
+<div class="fields"><div><label for="name">Name</label><input id="name" name="name" minlength="2" maxlength="100" autocomplete="name" required placeholder="Your name"></div><div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel" required placeholder="(480) 555-0100"></div></div>
+<div class="fields"><div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div><div><label for="zip">Project ZIP code</label><input id="zip" name="zip" pattern="[0-9]{5}" minlength="5" maxlength="5" inputmode="numeric" autocomplete="postal-code" required placeholder="85224"></div></div>
+<label for="description">Project description</label><textarea id="description" name="description" minlength="10" maxlength="1500" rows="4" placeholder="What isn't working? Describe the hardware, size and access." required></textarea>
+<label for="preferred_date">Preferred date (optional)</label><input id="preferred_date" type="date" name="preferred_date">
+<button class="button primary submit" type="submit">Send request ↗</button><p class="form-note">Owner review required. No automatic appointment or payment.</p>
+</form></div></section>
+</main><footer><div class="wrap footer-inner"><div><b>READY-SET SOLUTIONS</b><p>CHARLEY’S LLC · DBA Ready-Set Solutions</p></div><div><a href="tel:+14808407177">Call / text</a><a href="mailto:charleys.llc@gmail.com">Email</a><a href="https://charleysllc.com/">CHARLEY’S LLC</a></div></div><p class="wrap legal">Not a Licensed Contractor. Services limited by applicable Arizona licensing and permit exemptions. No regulated contracting work offered. © 2026 CHARLEY’S LLC.</p></footer>
+</body></html>
